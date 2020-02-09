@@ -25,3 +25,14 @@ def sqrt(x):
 
 myval = 63.0
 print("The square root of", myval, "is", sqrt(myval))
+
+
+if(x < 0){
+	System.out.println("Error: negative value supplied");
+	return -1;
+}
+z = x / 2.0;
+
+while(Math.abs(x - (z*z)) > 0.000001){
+	z = z - (((z * z) - x) / (2 * z))
+}
