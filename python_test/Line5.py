@@ -25,6 +25,5 @@ img = cv.line(img, anchorPoint, guidanceLineA, (0, 255, 0), 1)
 img = cv.line(img, anchorPoint, guidanceLineB, (0, 255, 0), 1)
 
 cv.imshow("Image", img)
-
 cv.waitKey(0)
 cv.destroyAllWindows()
