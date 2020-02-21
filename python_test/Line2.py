@@ -14,6 +14,9 @@ sobelY = np.uint8(np.absolute(sobelY))
 
 sobelCombined = cv.bitwise_or(sobelX, sobelY)
 
+
+
+
 edges = cv.Canny(img,40,55)
 
 
