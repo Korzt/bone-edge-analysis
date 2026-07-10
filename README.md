@@ -1,4 +1,4 @@
-# Sem6 Graph Theory - Bone Image Analysis
+# Bone Edge Analysis
 
 Computer vision experiments exploring edge detection, contour finding, and shape analysis on bone X-ray images. The goal is to measure geometric relationships (distances, alignment) on bone structures.
 
