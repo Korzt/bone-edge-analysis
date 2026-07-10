@@ -1,17 +1,16 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from skimage import data
 import cv2
+from skimage.color import rgb2gray
 from skimage.filters import gaussian
 from skimage.segmentation import active_contour
 
+img = cv2.imread("../resources/Bone3.png")
+img = rgb2gray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
 
-img = cv2.imread("Bone3.png")
-img = rgb2gray(img)
-
-s = np.linspace(0, 2*np.pi, 400)
-r = 100 + 100*np.sin(s)
-c = 220 + 100*np.cos(s)
+s = np.linspace(0, 2 * np.pi, 400)
+r = 100 + 100 * np.sin(s)
+c = 220 + 100 * np.cos(s)
 init = np.array([r, c]).T
 
 snake = active_contour(gaussian(img, 3),
