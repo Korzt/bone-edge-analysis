@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - LOG_LEVEL=DEBUG
+      - UPLOAD_MAX_SIZE=10485760
+    volumes:
+      - ./src:/app/src:ro
+    command: gunicorn --bind 0.0.0.0:5000 --workers 1 --reload --timeout 30 "src.web.app:create_app()"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

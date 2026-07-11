@@ -1,0 +1,11 @@
+"""HTML page routes."""
+
+from flask import Blueprint, render_template
+
+pages_bp = Blueprint("pages", __name__)
+
+
+@pages_bp.route("/")
+def index():
+    """Main analysis page."""
+    return render_template("index.html")
