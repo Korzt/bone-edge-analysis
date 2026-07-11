@@ -12,6 +12,7 @@ from src.core.edge_detection.laplacian import laplacian_edges
 from src.core.edge_detection.kirsch import kirsch_edges
 from src.core.contours.threshold import threshold_contours
 from src.core.contours.canny import canny_contours
+from src.core.contours.otsu import otsu_contours
 from src.core.shapes.circles import detect_circles
 from src.core.segmentation.active_contour import active_contour_segmentation
 from src.core.measurement.distance import measure_distance
@@ -147,6 +148,15 @@ def register_all() -> None:
             ),
         ],
         callable=canny_contours,
+    )
+
+    register(
+        identifier="otsu_contours",
+        display_name="Otsu Adaptive Contours",
+        category="contours",
+        description="Find contours using Otsu's automatic threshold selection.",
+        parameters=[],
+        callable=otsu_contours,
     )
 
     register(
