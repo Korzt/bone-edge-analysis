@@ -1,0 +1,28 @@
+[project]
+name = "bone-edge-analysis"
+version = "0.1.0"
+description = "Computer vision web application for bone X-ray analysis"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==1.26.4",
+    "opencv-python-headless==4.9.0.80",
+    "scikit-image==0.22.0",
+    "Flask==3.0.3",
+    "gunicorn==22.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.1.1",
+]
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

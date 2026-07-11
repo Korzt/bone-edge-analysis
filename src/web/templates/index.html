@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bone Edge Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Bone Edge Analysis</h1>
+        <p class="subtitle">Computer vision analysis for bone X-ray images</p>
+    </header>
+
+    <main>
+        <section class="upload-section">
+            <h2>1. Upload Image</h2>
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="image-input" accept=".png,.jpg,.jpeg" hidden>
+                <p class="upload-text">Click or drag an image here (PNG/JPEG, max 10 MB)</p>
+                <img id="preview-image" class="preview hidden" alt="Preview">
+            </div>
+        </section>
+
+        <section class="algorithm-section">
+            <h2>2. Select Algorithm</h2>
+            <select id="algorithm-select" disabled>
+                <option value="">Upload an image first...</option>
+            </select>
+            <div id="parameters-container" class="parameters hidden"></div>
+        </section>
+
+        <section class="action-section">
+            <button id="process-btn" class="btn-primary" disabled>Analyse</button>
+            <span id="status-text" class="status"></span>
+        </section>
+
+        <section class="results-section hidden" id="results-section">
+            <h2>Results</h2>
+            <div class="results-grid">
+                <div class="result-image-container">
+                    <h3>Original</h3>
+                    <img id="original-display" class="result-image" alt="Original">
+                </div>
+                <div class="result-image-container">
+                    <h3>Processed</h3>
+                    <img id="result-image" class="result-image" alt="Result">
+                </div>
+            </div>
+            <div class="measurements" id="measurements-container">
+                <h3>Measurements</h3>
+                <table id="measurements-table">
+                    <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="metadata" id="metadata-container">
+                <small id="metadata-text"></small>
+            </div>
+            <button id="download-btn" class="btn-secondary">Download Result</button>
+        </section>
+
+        <div class="error hidden" id="error-container">
+            <p id="error-text"></p>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
