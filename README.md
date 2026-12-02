@@ -5,17 +5,14 @@ Upload a bone X-ray, pick one of ten computer-vision algorithms, tune its parame
 [![CI](https://github.com/Korzt/bone-edge-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/Korzt/bone-edge-analysis/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![The app with a processed X-ray](docs/screenshot.png)
-
-> **TODO before publishing:** capture `docs/screenshot.png` from `docker compose up` using
-> `tests/golden/input.png` or another synthetic or self-made image (spec Q6).
+![Results view: active contour on a synthetic bone image, with measurements](docs/screenshot.png)
 
 ## What it shows
 
 | | Where to look |
 |---|---|
 | **Layered architecture with a registry.** Algorithms are pure functions. Registering one generates its UI controls and API, with no route or template changes. | [`src/core/registry.py`](src/core/registry.py), [`src/core/algorithms.py`](src/core/algorithms.py) |
-| **CI gates from a shared platform.** Lint, tests and a 70% coverage gate come from a reusable workflow; the image is published to GHCR on every push to `master`. Each gate has been shown failing: [lint](TODO-run-link), [coverage](TODO-run-link). | [`ci.yml`](.github/workflows/ci.yml), [`korzt/github-actions`](https://github.com/Korzt/github-actions) |
+| **CI gates from a shared platform.** Lint, tests and a 70% coverage gate come from a reusable workflow; the image is published to GHCR on every push to `master`. Each gate has been shown failing: [lint](https://github.com/Korzt/bone-edge-analysis/actions/runs/46856312519), [coverage](https://github.com/Korzt/bone-edge-analysis/actions/runs/46856304623). | [`ci.yml`](.github/workflows/ci.yml), [`korzt/github-actions`](https://github.com/Korzt/github-actions) |
 | **Golden-image regression tests.** Every registered algorithm is compared against a stored output; a new algorithm without a golden image fails CI. | [`tests/test_golden.py`](tests/test_golden.py) |
 | **A container and a deployment contract.** Multi-stage, non-root image with a health check. `compose.yaml` runs the published image and is smoke-tested in CI. | [`Dockerfile`](Dockerfile), [`compose.yaml`](compose.yaml) |
 | **A performance budget.** Each algorithm has a time budget on a 1024×1024 image, kept in one reviewed table. | [`tests/perf_budgets.toml`](tests/perf_budgets.toml) |
@@ -100,7 +97,10 @@ The application was built with an AI assistant, in a loop of spec → prompt →
 
 New features follow the same template ([`005`](prompts/005-feature-template.md)); Otsu thresholding was the first ([`.spec/features/otsu-thresholding/`](.spec/features/otsu-thresholding/)).
 
-> **TODO (spec Q4):** where the human overrode the AI, with a concrete example or two.
+The assistant proposed; I decided. Two examples from the CI and deployment upgrade:
+
+- **Overrode: local Docker and secret-scan runs.** The plan called for running `docker compose` and gitleaks locally before the first push, and the assistant suggested installing gitleaks to do it. I declined: the CI `smoke` job already builds the image, waits for the health check and processes a test image on every PR, so a local run would only duplicate it. The secret scan was deferred and logged as an open item, not silently dropped.
+- **Decided: the shared CI platform stays shared.** A public repo can't call a reusable workflow in a private one. Copying the workflow into this repo would have worked immediately. Instead I made [`korzt/github-actions`](https://github.com/Korzt/github-actions) public, which keeps one CI definition for all my projects and makes the platform itself visible.
 
 ## What I'd do next
 

@@ -170,12 +170,15 @@
                 input.type = "range";
                 input.min = param.min_value ?? 0;
                 input.max = param.max_value ?? 100;
-                input.value = param.default;
+                // Step before value: a range input snaps its value to the current step
+                // (default 1), which turned float defaults like 0.015 into 0.
                 input.step = param.param_type === "float" ? "0.001" : "1";
+                input.value = param.default;
 
                 const valueDisplay = document.createElement("span");
                 valueDisplay.className = "param-value";
-                valueDisplay.textContent = param.default;
+                // Show what will be sent, not the schema default.
+                valueDisplay.textContent = input.value;
                 input.addEventListener("input", () => {
                     valueDisplay.textContent = input.value;
                 });

@@ -20,6 +20,21 @@ None found.
   (`git rm`) and decide whether to also purge them from history (`git filter-repo`;
   rewrites published commits, so coordinate before force-pushing).
 
+### 12. UI sent 0 for fractional float parameters
+
+- **Status**: Fixed 2026-12-02 in `src/web/static/js/app.js` (found while taking the
+  README screenshot).
+- **File**: `src/web/static/js/app.js` (parameter sliders)
+- **Description**: The slider's value was set before its `step`, so the browser snapped it
+  to the default step of 1: active contour's `alpha` (0.015) and `gamma` (0.001) were sent
+  as 0, and the snake barely moved. The label showed the schema default, hiding it. Only
+  defaults below 1 were affected; all other float defaults are whole numbers. No test
+  covers the JS, so neither the golden nor the web tests (which call the API directly)
+  could catch it.
+- **Severity**: Major (wrong results from the UI with default settings)
+- **Suggested follow-up**: A browser-level test (e.g. Playwright) that runs each algorithm
+  from the UI at defaults and compares with its golden image.
+
 ### 1. Docker not verified end-to-end
 
 - **Status**: Closed by showcase-upgrade E3 (`smoke` green on the PR, 2026-12-02). The

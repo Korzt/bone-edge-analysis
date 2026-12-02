@@ -108,8 +108,8 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
         stays at 70%
   - [x] `pythonpath = ["."]` set under `[tool.pytest.ini_options]` (no template change), so
         `PYTHONPATH=.` is never needed
-  - [ ] Throwaway PR showing the lint gate failing; save the run link
-  - [ ] Throwaway PR showing the coverage gate failing; save the run link
+  - [x] Throwaway PR showing the lint gate failing; save the run link (run 46856312519)
+  - [x] Throwaway PR showing the coverage gate failing; save the run link (run 46856304623)
   - [ ] Add this repo to the consumers table in the `github-actions` README
 - **Done when** (acceptance criteria):
   - [ ] CI calls `github-actions@v1`: lint, tests, coverage gate and image all green on the
@@ -199,18 +199,18 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
 - **Blocked by:** Q4 (where the human overrode the AI), Q5 (keep `historic-code/` visible)
 - **Stories:**
   - [x] One-sentence pitch as the first paragraph (P1)
-  - [ ] UI screenshot of a processed X-ray before the first heading (F1): image slot and
-        TODO in place; capture `docs/screenshot.png`
+  - [x] UI screenshot of a processed X-ray before the first heading (F1):
+        `docs/screenshot.png`, active contour on the synthetic input (Q6: no real X-rays)
   - [x] CI badge (P7)
   - [x] "What it shows" (P2, F4, F5), each item linking to its proof file: registry,
         `ci.yml`, `tests/test_golden.py`, `Dockerfile` + `compose.yaml`, performance
         budget, `.spec/` + `prompts/`
   - [x] Mermaid architecture diagram replacing the ASCII one (F2)
-  - [ ] "How this was built": loop and `historic-code/` written; "where the human overrode
-        the AI" is a TODO waiting on Q4. `historic-code/` kept visible pending Q5
+  - [x] "How this was built": loop, `historic-code/` (kept visible, Q5), and two examples
+        of the human deciding (Q4, 2026-12-02)
   - [x] "How to run": `docker compose up` first (F3), then local Python
   - [x] Remove the hard-coded "117 tests"
-  - [ ] Link the failing gate runs from E2 (two `TODO-run-link` placeholders)
+  - [x] Link the failing gate runs from E2 (two `TODO-run-link` placeholders)
   - [x] "What I'd do next": issues.md #3, traceability report, issues.md #9
   - [x] `.spec/decisions/0002-quality-gates.md` superseding 0001: lint gate, coverage
         threshold, golden-image policy, platform workflow
@@ -234,7 +234,7 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
 | Q1 | ~~Default branch~~ Decided: stay on `master`; image tagged `:master` | — (E0 now waits only on the `v1` tag) |
 | Q2 | ~~Licence~~ Decided 2026-12-02: MIT | — |
 | Q3 | ~~Performance form~~ Decided 2026-12-02: per-algorithm budgets | — |
-| Q4 | Where did you overrule the AI, and is it written down? | E6 ("How this was built") |
+| Q4 | ~~Where did you overrule the AI?~~ Decided 2026-12-02: local Docker/gitleaks skipped for CI; platform repo made public | — |
 | Q5 | ~~Keep `historic-code/`?~~ Decided 2026-12-02: keep visible | — |
 | Q6 | ~~Publish the X-rays?~~ Decided 2026-12-02: no / provenance unknown; synthetic images only | — |
 
