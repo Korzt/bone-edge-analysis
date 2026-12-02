@@ -119,6 +119,12 @@ None found.
 
 ### 10. Active contour is slow enough to approach the request timeout
 
+- **Status**: Fixed 2026-12-02 (branch `perf/active-contour-downscale`): the snake runs on
+  a copy capped at 512 px and the contour is scaled back. Locally 1024 px 0.4s, 4096 px
+  1.3s (was ~9s at 1024 px); perf test ~2.6s/run (was 8.9s); suite 33s to 14s. Images up
+  to 512 px are unchanged (golden test passes). Budget in `perf_budgets.toml` still 60s
+  until recalibrated on CI.
+
 - **File**: `src/core/segmentation/active_contour.py`, `Dockerfile` (gunicorn `--timeout 30`)
 - **Description**: One run on a 1024×1024 image takes ~8.9s locally and ~19.4s on the CI
   runner (2026-12-02), already two-thirds of the 30s timeout. Larger
