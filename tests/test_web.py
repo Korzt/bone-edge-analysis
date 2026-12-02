@@ -1,8 +1,9 @@
 """Tests for the Flask web application."""
 
 import json
-import numpy as np
+
 import cv2
+import numpy as np
 import pytest
 
 from src.web.app import create_app
@@ -61,6 +62,7 @@ class TestAlgorithmsEndpoint:
 class TestProcessEndpoint:
     def test_process_canny(self, client, sample_png):
         from io import BytesIO
+
         data = {
             "image": (BytesIO(sample_png), "test.png"),
             "algorithm": "canny_edge",
@@ -87,6 +89,7 @@ class TestProcessEndpoint:
 
     def test_invalid_algorithm_returns_400(self, client, sample_png):
         from io import BytesIO
+
         data = {
             "image": (BytesIO(sample_png), "test.png"),
             "algorithm": "nonexistent_algo",
@@ -103,6 +106,7 @@ class TestProcessEndpoint:
 
     def test_invalid_extension_returns_400(self, client, sample_png):
         from io import BytesIO
+
         data = {
             "image": (BytesIO(sample_png), "test.bmp"),
             "algorithm": "canny_edge",
@@ -117,6 +121,7 @@ class TestProcessEndpoint:
 
     def test_invalid_parameters_json_returns_400(self, client, sample_png):
         from io import BytesIO
+
         data = {
             "image": (BytesIO(sample_png), "test.png"),
             "algorithm": "canny_edge",

@@ -6,7 +6,41 @@ None found.
 
 ## Major
 
+### 11. X-ray images of unknown provenance are published in the repo
+
+- **File**: `historic-code/resources/Bone.png`–`Bone5.png`, `hand.png` (and the other
+  sample images in that folder)
+- **Description**: The repo is public and these images are tracked, so they are already
+  published. Their source and licence are unknown (showcase-upgrade Q6, 2026-12-02:
+  "no / unsure"). Medical images may also carry patient-identifying data or third-party
+  copyright.
+- **Severity**: Major (legal/privacy risk, not code)
+- **Suggested fix**: Establish where each image came from. If cleared, add a credit and
+  licence line in `historic-code/README` or `NOTICE`. If not, remove them from the tree
+  (`git rm`) and decide whether to also purge them from history (`git filter-repo`;
+  rewrites published commits, so coordinate before force-pushing).
+
+### 12. UI sent 0 for fractional float parameters
+
+- **Status**: Fixed 2026-12-02 in `src/web/static/js/app.js` (found while taking the
+  README screenshot).
+- **File**: `src/web/static/js/app.js` (parameter sliders)
+- **Description**: The slider's value was set before its `step`, so the browser snapped it
+  to the default step of 1: active contour's `alpha` (0.015) and `gamma` (0.001) were sent
+  as 0, and the snake barely moved. The label showed the schema default, hiding it. Only
+  defaults below 1 were affected; all other float defaults are whole numbers. No test
+  covers the JS, so neither the golden nor the web tests (which call the API directly)
+  could catch it.
+- **Severity**: Major (wrong results from the UI with default settings)
+- **Suggested follow-up**: A browser-level test (e.g. Playwright) that runs each algorithm
+  from the UI at defaults and compares with its golden image.
+
 ### 1. Docker not verified end-to-end
+
+- **Status**: Closed by showcase-upgrade E3 (`smoke` green on the PR, 2026-12-02). The
+  health check called `/health`, but the route is `/api/health`, so the container could never
+  turn healthy; fixed in `Dockerfile` and `compose.yaml`. The CI `smoke` job now builds the
+  image, waits for health and processes a fixture image.
 
 - **File**: `Dockerfile`, `docker-compose.yml`
 - **Description**: Docker build and runtime have not been tested (no Docker daemon available in review environment). The Dockerfile may have issues with the gunicorn entry point syntax or missing system libraries.
@@ -14,6 +48,9 @@ None found.
 - **Suggested fix**: Run `docker compose build && docker compose up` and verify application starts and processes an image successfully.
 
 ### 2. CI workflow not updated for new project structure
+
+- **Status**: Closed by showcase-upgrade E2. CI calls the platform workflow, and
+  `pythonpath = ["."]` in `pyproject.toml` removes the need for `PYTHONPATH=.`.
 
 - **File**: `.github/workflows/ci.yml`
 - **Description**: The CI workflow runs `pytest -v` from root but doesn't set `PYTHONPATH=.`, meaning tests will fail in CI with `ModuleNotFoundError`.
@@ -30,6 +67,8 @@ None found.
 ## Minor
 
 ### 4. Active contour test not included
+
+- **Status**: Closed by showcase-upgrade E4 (`tests/test_segmentation.py`).
 
 - **File**: `tests/`
 - **Description**: No test file exists for `src/core/segmentation/active_contour.py`. The algorithm is tested indirectly via `test_service.py` (process_image can call it), but there are no unit tests for the function directly.
@@ -70,3 +109,15 @@ None found.
 - **Description**: No `:focus` styles for keyboard navigation. No `aria-label` attributes on interactive elements in the HTML template.
 - **Severity**: Minor (accessibility)
 - **Suggested fix**: Add `:focus-visible` outlines and ARIA labels to the template.
+
+### 10. Active contour is slow enough to approach the request timeout
+
+- **File**: `src/core/segmentation/active_contour.py`, `Dockerfile` (gunicorn `--timeout 30`)
+- **Description**: One run on a 1024×1024 image takes ~8.9s locally and ~19.4s on the CI
+  runner (2026-12-02), already two-thirds of the 30s timeout. Larger
+  X-rays (up to `MAX_IMAGE_DIMENSION` 4096) or a slower host could exceed gunicorn's 30s
+  worker timeout, and the request fails. It also takes ~27s of the ~31s test run (3 timed
+  runs in `tests/test_performance.py`).
+- **Severity**: Minor
+- **Suggested fix**: Downscale before the snake runs (it doesn't need full resolution),
+  or cap `max_num_iter`; then time the perf test with a single run for slow algorithms.

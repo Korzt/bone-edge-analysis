@@ -54,7 +54,7 @@ EXPOSE 5000
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')" || exit 1
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')" || exit 1
 
 # Entry point: gunicorn
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "30", "src.web.app:create_app()"]
@@ -74,59 +74,30 @@ CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "30", 
 
 ## Docker Compose
 
-```yaml
-version: "3.9"
+Two files (showcase-upgrade §4). `compose.yaml` is the deployment contract;
+`compose.dev.yaml` is a development override layered on top of it.
 
-services:
-  app:
-    build: .
-    ports:
-      - "5000:5000"
-    environment:
-      - FLASK_ENV=development
-      - LOG_LEVEL=DEBUG
-      - UPLOAD_MAX_SIZE=10485760
-    volumes:
-      - ./src:/app/src:ro
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
+### `compose.yaml` (deployment contract)
 
-  app-prod:
-    build: .
-    ports:
-      - "5000:5000"
-    environment:
-      - FLASK_ENV=production
-      - LOG_LEVEL=INFO
-      - UPLOAD_MAX_SIZE=10485760
-    profiles:
-      - production
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 10s
-```
+- `image: ghcr.io/korzt/bone-edge-analysis:master`, published by CI on every push to
+  `master`, with `build: .` as a fallback when the image can't be pulled
+- No source mount and no reload: the code is the code in the image
+- Configuration only through the environment: an optional `.env` (see `.env.example`)
+- Health check on `GET /api/health`
+- Run with `docker compose up`
 
-### Development Service (`app`)
+### `compose.dev.yaml` (development override)
 
-- Source code mounted read-only — enables rapid iteration without rebuild
-- `FLASK_ENV=development` for debug logging
-- gunicorn `--reload` flag added via compose command override if needed:
-  ```yaml
-  command: gunicorn --bind 0.0.0.0:5000 --workers 1 --reload --timeout 30 "src.web.app:create_app()"
-  ```
+- `./src` mounted read-only, gunicorn `--reload`, one worker
+- `FLASK_ENV=development`, `LOG_LEVEL=DEBUG`
+- Run with `docker compose -f compose.yaml -f compose.dev.yaml up`
 
-### Production Service (`app-prod`)
+### CI smoke test
 
-- No volume mounts — code baked into image
-- `FLASK_ENV=production`
-- Activated with: `docker compose --profile production up`
+The `smoke` job in `ci.yml` runs `docker compose up -d --build --wait`, then checks
+`GET /api/health` and posts `tests/golden/input.png` to `POST /api/process`. `--build` is
+required: the template doesn't share its built image, so without it a PR would be tested
+against the last `:master` image instead of its own code.
 
 ---
 
@@ -198,14 +169,8 @@ docker compose up
 ### Run with live reload (development)
 
 ```bash
-docker compose up
+docker compose -f compose.yaml -f compose.dev.yaml up
 # Source mounted as volume — edit src/ and gunicorn reloads
-```
-
-### Run tests in container
-
-```bash
-docker compose run --rm app pytest tests/ -v
 ```
 
 ### Rebuild after dependency changes

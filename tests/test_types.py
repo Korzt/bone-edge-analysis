@@ -2,14 +2,14 @@
 
 import numpy as np
 
-from src.core.types import AlgorithmParam, AlgorithmInfo, AnalysisResult
 from src.core.exceptions import (
-    BoneEdgeError,
-    InvalidImageError,
     AlgorithmError,
     AlgorithmNotFoundError,
+    BoneEdgeError,
+    InvalidImageError,
     InvalidParameterError,
 )
+from src.core.types import AlgorithmParam, AnalysisResult
 
 
 class TestAnalysisResult:

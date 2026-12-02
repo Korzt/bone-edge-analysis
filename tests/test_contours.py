@@ -1,12 +1,11 @@
 """Tests for contour detection algorithms."""
 
 import numpy as np
-import cv2
 import pytest
 
-from src.core.contours.threshold import threshold_contours
 from src.core.contours.canny import canny_contours
 from src.core.contours.otsu import otsu_contours
+from src.core.contours.threshold import threshold_contours
 from src.core.exceptions import InvalidImageError, InvalidParameterError
 
 

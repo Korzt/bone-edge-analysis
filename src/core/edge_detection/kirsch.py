@@ -1,8 +1,7 @@
 """Kirsch compass edge detection using 8 directional kernels."""
 
-import numpy as np
-
 import cv2
+import numpy as np
 
 from src.core.exceptions import InvalidImageError
 from src.core.preprocessing.image import to_grayscale

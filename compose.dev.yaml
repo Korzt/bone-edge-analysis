@@ -1,0 +1,10 @@
+# Development override: live reload from ./src and debug logging.
+# docker compose -f compose.yaml -f compose.dev.yaml up
+services:
+  app:
+    environment:
+      - FLASK_ENV=development
+      - LOG_LEVEL=DEBUG
+    volumes:
+      - ./src:/app/src:ro
+    command: gunicorn --bind 0.0.0.0:5000 --workers 1 --reload --timeout 30 "src.web.app:create_app()"

@@ -1,8 +1,7 @@
 """Geometric distance calculations between points and lines."""
 
-import numpy as np
-
 import cv2
+import numpy as np
 
 from src.core.exceptions import InvalidImageError, InvalidParameterError
 from src.core.types import AnalysisResult

@@ -3,9 +3,9 @@
 import time
 from typing import Any
 
+from src.config import Config
 from src.core.exceptions import (
     AlgorithmError,
-    AlgorithmNotFoundError,
     InvalidImageError,
     InvalidParameterError,
 )
@@ -16,7 +16,6 @@ from src.core.preprocessing.image import (
 )
 from src.core.registry import get_algorithm, list_algorithms
 from src.core.types import AlgorithmParam
-from src.config import Config
 
 
 def process_image(image_bytes: bytes, algorithm_id: str, parameters: dict) -> dict:
@@ -53,7 +52,7 @@ def process_image(image_bytes: bytes, algorithm_id: str, parameters: dict) -> di
     except (InvalidImageError, InvalidParameterError):
         raise
     except Exception as e:
-        raise AlgorithmError(f"Algorithm '{algorithm_id}' failed: {e}")
+        raise AlgorithmError(f"Algorithm '{algorithm_id}' failed: {e}") from e
 
     duration_ms = str(int((time.time() - start) * 1000))
     result.metadata["duration_ms"] = duration_ms
@@ -77,24 +76,26 @@ def get_available_algorithms() -> list[dict]:
     algorithms = list_algorithms()
     result = []
     for algo in algorithms:
-        result.append({
-            "identifier": algo.identifier,
-            "display_name": algo.display_name,
-            "category": algo.category,
-            "description": algo.description,
-            "parameters": [
-                {
-                    "name": p.name,
-                    "param_type": p.param_type,
-                    "default": p.default,
-                    "min_value": p.min_value,
-                    "max_value": p.max_value,
-                    "choices": p.choices,
-                    "description": p.description,
-                }
-                for p in algo.parameters
-            ],
-        })
+        result.append(
+            {
+                "identifier": algo.identifier,
+                "display_name": algo.display_name,
+                "category": algo.category,
+                "description": algo.description,
+                "parameters": [
+                    {
+                        "name": p.name,
+                        "param_type": p.param_type,
+                        "default": p.default,
+                        "min_value": p.min_value,
+                        "max_value": p.max_value,
+                        "choices": p.choices,
+                        "description": p.description,
+                    }
+                    for p in algo.parameters
+                ],
+            }
+        )
     return result
 
 
@@ -170,8 +171,7 @@ def _validate_value(param: AlgorithmParam, value: Any) -> None:
             raise InvalidParameterError(
                 f"Parameter '{param.name}' value {value} is above maximum {param.max_value}."
             )
-    elif param.param_type == "choice":
-        if param.choices and value not in param.choices:
-            raise InvalidParameterError(
-                f"Parameter '{param.name}' value '{value}' not in allowed choices: {param.choices}."
-            )
+    elif param.param_type == "choice" and param.choices and value not in param.choices:
+        raise InvalidParameterError(
+            f"Parameter '{param.name}' value '{value}' not in allowed choices: {param.choices}."
+        )

@@ -3,9 +3,15 @@
 import numpy as np
 import pytest
 
-from src.core.registry import register, get_algorithm, list_algorithms, list_categories, clear
-from src.core.types import AlgorithmParam, AnalysisResult
 from src.core.exceptions import AlgorithmNotFoundError
+from src.core.registry import (
+    clear,
+    get_algorithm,
+    list_algorithms,
+    list_categories,
+    register,
+)
+from src.core.types import AnalysisResult
 
 
 @pytest.fixture(autouse=True)

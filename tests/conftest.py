@@ -1,8 +1,23 @@
 """Shared test fixtures for bone edge analysis tests."""
 
-import numpy as np
 import cv2
+import numpy as np
 import pytest
+
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--update-golden",
+        action="store_true",
+        default=False,
+        help="Rewrite tests/golden/*.png from the current algorithms instead of comparing.",
+    )
+
+
+@pytest.fixture
+def update_golden(request):
+    """True when the run should regenerate golden images (--update-golden)."""
+    return request.config.getoption("--update-golden")
 
 
 @pytest.fixture

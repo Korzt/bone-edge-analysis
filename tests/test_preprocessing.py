@@ -1,18 +1,18 @@
 """Tests for preprocessing module."""
 
-import numpy as np
 import cv2
+import numpy as np
 import pytest
 
+from src.core.exceptions import InvalidImageError
 from src.core.preprocessing.image import (
     decode_image,
-    to_grayscale,
-    resize_if_needed,
-    gaussian_blur,
-    encode_image_to_png_bytes,
     encode_image_to_base64,
+    encode_image_to_png_bytes,
+    gaussian_blur,
+    resize_if_needed,
+    to_grayscale,
 )
-from src.core.exceptions import InvalidImageError
 
 
 class TestDecodeImage:

@@ -1,13 +1,12 @@
 """Tests for edge detection algorithms."""
 
 import numpy as np
-import cv2
 import pytest
 
 from src.core.edge_detection.canny import canny_edges
-from src.core.edge_detection.sobel import sobel_edges
-from src.core.edge_detection.laplacian import laplacian_edges
 from src.core.edge_detection.kirsch import kirsch_edges
+from src.core.edge_detection.laplacian import laplacian_edges
+from src.core.edge_detection.sobel import sobel_edges
 from src.core.exceptions import InvalidImageError, InvalidParameterError
 
 

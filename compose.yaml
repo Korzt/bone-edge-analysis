@@ -1,0 +1,18 @@
+# Deployment contract: the published image, configured only through the environment.
+# Local development: docker compose -f compose.yaml -f compose.dev.yaml up
+services:
+  app:
+    image: ghcr.io/korzt/bone-edge-analysis:master
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - path: .env
+        required: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s

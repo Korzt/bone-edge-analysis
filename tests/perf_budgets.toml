@@ -1,0 +1,23 @@
+# Per-algorithm time budgets in seconds, for one run at default parameters on a
+# 1024x1024 synthetic image (tests/test_performance.py).
+#
+# Rule: about 3x the time measured on the CI runner (ubuntu-latest), with a 1s floor so
+# fast algorithms don't fail on runner noise. Recalibrate from the "slowest durations"
+# block in the CI log (each perf test does 3 runs, so divide by 3), and change a budget
+# only in a reviewed PR that states the new measurement.
+#
+# Calibrated on CI 2026-12-02 (one run): active_contour ~19.4s, hough_circles ~5.4-6.0s,
+# canny_contours ~0.11s, everything else < 0.04s. CI is ~2-5x slower than a desktop.
+# active_contour is slow enough to matter; see .spec/review/issues.md #10.
+
+[budgets]
+canny_edge = 1.0
+sobel_edge = 1.0
+laplacian_edge = 1.0
+kirsch_edge = 1.0
+threshold_contours = 1.0
+canny_contours = 1.0
+otsu_contours = 1.0
+hough_circles = 18.0
+active_contour = 60.0
+distance_measurement = 1.0

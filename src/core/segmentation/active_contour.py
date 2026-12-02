@@ -1,8 +1,7 @@
 """Active contour (snake) segmentation."""
 
-import numpy as np
-
 import cv2
+import numpy as np
 from skimage.filters import gaussian
 from skimage.segmentation import active_contour
 
@@ -80,10 +79,9 @@ def active_contour_segmentation(
             alpha=alpha,
             beta=beta,
             gamma=gamma,
-            coordinates="rc",
         )
-    except Exception as e:
-        raise AlgorithmError(f"Active contour failed to converge: {e}")
+    except ValueError as e:
+        raise AlgorithmError(f"Active contour failed to converge: {e}") from e
 
     # Draw on colour copy
     if image.ndim == 2:

@@ -26,3 +26,28 @@ include = ["src*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+# Slowest tests in every run, CI included, for calibrating tests/perf_budgets.toml
+addopts = "--durations=12"
+markers = [
+    "perf: performance budget tests (tests/perf_budgets.toml)",
+]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["historic-code", "tmp"]
+
+[tool.ruff.lint]
+# Explicit, so local ruff and the CI template's ruff check the same rules whatever
+# their version defaults are.
+select = ["E4", "E7", "E9", "F", "I", "UP", "C4", "PIE", "SIM", "BLE", "G", "PLW", "RUF"]
+
+[tool.ruff.format]
+# Leave code samples in .spec/ and README Markdown alone.
+exclude = ["*.md"]
+
+[tool.coverage.run]
+omit = ["historic-code/*", "tests/*", "tmp/*"]
+# OpenCV's loader runs its own config.py / config-3.py, which coverage then can't find
+# under the template's --cov=. (an omit pattern would also drop src/config.py)
+disable_warnings = ["couldnt-parse"]

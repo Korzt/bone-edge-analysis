@@ -1,11 +1,10 @@
 """Tests for circle detection."""
 
 import numpy as np
-import cv2
 import pytest
 
-from src.core.shapes.circles import detect_circles
 from src.core.exceptions import InvalidImageError, InvalidParameterError
+from src.core.shapes.circles import detect_circles
 
 
 class TestDetectCircles:
