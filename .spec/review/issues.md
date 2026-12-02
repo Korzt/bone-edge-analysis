@@ -6,6 +6,20 @@ None found.
 
 ## Major
 
+### 11. X-ray images of unknown provenance are published in the repo
+
+- **File**: `historic-code/resources/Bone.png`–`Bone5.png`, `hand.png` (and the other
+  sample images in that folder)
+- **Description**: The repo is public and these images are tracked, so they are already
+  published. Their source and licence are unknown (showcase-upgrade Q6, 2026-12-02:
+  "no / unsure"). Medical images may also carry patient-identifying data or third-party
+  copyright.
+- **Severity**: Major (legal/privacy risk, not code)
+- **Suggested fix**: Establish where each image came from. If cleared, add a credit and
+  licence line in `historic-code/README` or `NOTICE`. If not, remove them from the tree
+  (`git rm`) and decide whether to also purge them from history (`git filter-repo`;
+  rewrites published commits, so coordinate before force-pushing).
+
 ### 1. Docker not verified end-to-end
 
 - **Status**: Closed by showcase-upgrade E3 (`smoke` green on the PR, 2026-12-02). The

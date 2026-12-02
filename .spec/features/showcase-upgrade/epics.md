@@ -14,7 +14,8 @@ skipped by choice; the CI `smoke` job covers Docker.
 4. Add `ruff` and `pytest-cov` (pinned) to the `dev` extras if the CI template doesn't
    install them.
 5. gitleaks scan (skipped locally): container or CI.
-6. Human: Q2 (MIT assumed), Q3 (per-algorithm budgets assumed), Q4, Q5, Q6; screenshot.
+6. Human: Q4 (where the human overrode the AI); screenshot of the synthetic image
+   (Q6: no real X-rays). Q2, Q3, Q5, Q6 decided 2026-12-02.
 
 Each epic lists what it delivers, what it depends on, the open questions that block it, its
 stories, and when it's done. Spec section numbers are given as `§n`. Acceptance criteria
@@ -77,7 +78,7 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
         `.pytest_cache/`, `.coverage`, `coverage.json`, `.ruff_cache/`, `.env`, IDE folders,
         plus `tmp/`)
   - [x] `git rm -r --cached` any tracked `__pycache__` folders (28 index entries found)
-  - [x] Add `LICENSE` (MIT, the spec default; confirm Q2)
+  - [x] Add `LICENSE` (MIT; Q2 confirmed 2026-12-02)
   - [x] Add `.env.example` with all 6 variables from `src/config.py` and their defaults
         (the spec said 7; `ALLOWED_EXTENSIONS` isn't read from the environment)
   - [ ] Run `gitleaks detect` over the full history; fix anything it finds. Skipped
@@ -231,11 +232,11 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
 | # | Question | Blocks |
 |---|---|---|
 | Q1 | ~~Default branch~~ Decided: stay on `master`; image tagged `:master` | — (E0 now waits only on the `v1` tag) |
-| Q2 | Licence: MIT? | E1 (`LICENSE` only) |
-| Q3 | Performance: one overall budget, or per-algorithm timing? | E5 |
+| Q2 | ~~Licence~~ Decided 2026-12-02: MIT | — |
+| Q3 | ~~Performance form~~ Decided 2026-12-02: per-algorithm budgets | — |
 | Q4 | Where did you overrule the AI, and is it written down? | E6 ("How this was built") |
-| Q5 | Keep `historic-code/` visible as the "before"? | E6 |
-| Q6 | Can the `historic-code/resources/` X-rays be published? | Nothing; limits E4/E6 to synthetic images until answered |
+| Q5 | ~~Keep `historic-code/`?~~ Decided 2026-12-02: keep visible | — |
+| Q6 | ~~Publish the X-rays?~~ Decided 2026-12-02: no / provenance unknown; synthetic images only | — |
 
 ## Out of scope
 
