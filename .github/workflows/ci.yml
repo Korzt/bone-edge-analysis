@@ -12,7 +12,7 @@ jobs:
   python:
     uses: korzt/github-actions/.github/workflows/python.yml@v1
     with:
-      coverage-threshold: 70
+      coverage-threshold: 99
       publish-image: true
     permissions:
       contents: read
