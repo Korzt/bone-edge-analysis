@@ -16,8 +16,9 @@ Found and fixed along the way: `active_contour` failed on every call with scikit
 4. gitleaks full-history scan (skipped locally): container or CI.
 5. Optional: add `ruff` and `pytest-cov` to the `dev` extras for local setup, matching
    the pins in `github-actions` `python.yml` (CI already pins its own).
-6. Follow-ups in issues.md: #11 X-ray provenance (most important, repo is public), #10
-   active contour speed, a browser-level UI test (#12).
+6. ~~#10 active contour speed~~ Fixed (PR #7, budget 12s). ~~#11 X-rays~~ Removed from
+   the tree (PR #6); still in git history, purge undecided. #12 browser-level UI test
+   needs Playwright (not installed by choice).
 
 Each epic lists what it delivers, what it depends on, the open questions that block it, its
 stories, and when it's done. Spec section numbers are given as `§n`. Acceptance criteria
