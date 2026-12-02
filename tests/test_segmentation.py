@@ -1,5 +1,6 @@
 """Tests for active contour (snake) segmentation."""
 
+import cv2
 import numpy as np
 import pytest
 
@@ -37,6 +38,23 @@ class TestActiveContour:
         # 100x100 image: radius is clamped to 45, so the initial contour stays inside.
         result = active_contour_segmentation(grayscale_image, initial_radius=500)
         assert result.output_image.shape == (100, 100, 3)
+
+    def test_large_image_result_is_in_original_coordinates(self):
+        # A 1024 image runs at 512 internally; its 2x copy of a 512 image must give the
+        # same contour, scaled back up: same size output, twice the perimeter.
+        small = np.full((512, 512), 60, dtype=np.uint8)
+        cv2.circle(small, (256, 256), 120, 200, -1)
+        large = cv2.resize(small, (1024, 1024), interpolation=cv2.INTER_NEAREST)
+
+        small_result = active_contour_segmentation(small, initial_radius=150)
+        large_result = active_contour_segmentation(large, initial_radius=300)
+
+        assert large_result.output_image.shape == (1024, 1024, 3)
+        ratio = (
+            large_result.measurements["perimeter_px"]
+            / small_result.measurements["perimeter_px"]
+        )
+        assert ratio == pytest.approx(2.0, rel=0.05)
 
     def test_does_not_modify_input(self, bgr_image):
         original = bgr_image.copy()

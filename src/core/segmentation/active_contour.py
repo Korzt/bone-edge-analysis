@@ -9,6 +9,9 @@ from src.core.exceptions import AlgorithmError, InvalidImageError, InvalidParame
 from src.core.preprocessing.image import to_grayscale
 from src.core.types import AnalysisResult
 
+# Longest side the snake runs at; larger images are downscaled for it (issues.md #10).
+_MAX_WORKING_SIDE = 512
+
 
 def active_contour_segmentation(
     image: np.ndarray,
@@ -68,20 +71,30 @@ def active_contour_segmentation(
     init_c = centre_x + radius * np.cos(s)
     init = np.array([init_r, init_c]).T
 
+    # The snake's cost grows steeply with image size (~6x per doubling of the side), so
+    # it runs on a copy capped at _MAX_WORKING_SIDE and the result is scaled back.
+    scale = min(1.0, _MAX_WORKING_SIDE / max(h, w))
+    working = gray
+    if scale < 1.0:
+        working = cv2.resize(
+            gray, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA
+        )
+
     # Normalise image to float for skimage
-    img_float = gray.astype(np.float64) / 255.0
+    img_float = working.astype(np.float64) / 255.0
     img_smooth = gaussian(img_float, sigma=3)
 
     try:
         snake = active_contour(
             img_smooth,
-            init,
+            init * scale,
             alpha=alpha,
             beta=beta,
             gamma=gamma,
         )
     except ValueError as e:
         raise AlgorithmError(f"Active contour failed to converge: {e}") from e
+    snake = snake / scale
 
     # Draw on colour copy
     if image.ndim == 2:
