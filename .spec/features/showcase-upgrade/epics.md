@@ -10,13 +10,12 @@ Found and fixed along the way: `active_contour` failed on every call with scikit
 
 ### Resume here (next session)
 
-1. Confirm the first `master` CI run pushed the image (`ghcr.io/korzt/bone-edge-analysis`
-   `:master` and `:sha-…`); make the package public if it should be pullable.
-2. Add this repo to the consumers table in the `github-actions` README.
+1. ~~Confirm the GHCR image~~ Done: public, tags `:master` and `:sha-94525bc`.
+2. Merge the `github-actions` consumer-table PR (branch `docs/consumer-bone-edge-analysis`).
 3. Apply the GitHub description and topics (drafted under E6).
 4. gitleaks full-history scan (skipped locally): container or CI.
-5. Optional: add `ruff` and `pytest-cov` (pinned) to the `dev` extras for local setup;
-   CI doesn't need them (the template installs its own).
+5. Optional: add `ruff` and `pytest-cov` to the `dev` extras for local setup, matching
+   the pins in `github-actions` `python.yml` (CI already pins its own).
 6. Follow-ups in issues.md: #11 X-ray provenance (most important, repo is public), #10
    active contour speed, a browser-level UI test (#12).
 
@@ -113,14 +112,14 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
         `PYTHONPATH=.` is never needed
   - [x] Throwaway PR showing the lint gate failing; save the run link (run 46856312519)
   - [x] Throwaway PR showing the coverage gate failing; save the run link (run 46856304623)
-  - [ ] Add this repo to the consumers table in the `github-actions` README
+  - [x] Add this repo to the consumers table in the `github-actions` README
 - **Done when** (acceptance criteria):
-  - [ ] CI calls `github-actions@v1`: lint, tests, coverage gate and image all green on the
+  - [x] CI calls `github-actions@v1`: lint, tests, coverage gate and image all green on the
         default branch
-  - [ ] Lint and coverage gates each shown failing once; runs linked (links go into the
+  - [x] Lint and coverage gates each shown failing once; runs linked (links go into the
         README in E6)
-  - [ ] Image pushed to GHCR at `:master` and `:sha-<short>` on a push to `master`
-  - [ ] Listed as a consumer in the `github-actions` README
+  - [x] Image pushed to GHCR at `:master` and `:sha-<short>` on a push to `master` (verified 2026-12-02: `master`, `sha-94525bc`, public)
+  - [x] Listed as a consumer in the `github-actions` README (github-actions branch `docs/consumer-bone-edge-analysis`, pending PR)
 
 ---
 
