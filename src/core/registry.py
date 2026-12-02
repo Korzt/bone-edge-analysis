@@ -92,3 +92,4 @@ def list_categories() -> list[str]:
 def clear() -> None:
     """Clear all registered algorithms. Used for testing only."""
     _registry.clear()
+import sys
