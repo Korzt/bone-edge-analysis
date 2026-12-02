@@ -19,7 +19,7 @@ Computer vision experiments exploring edge detection, contour finding, and shape
 │   ├── test_kirsch_filter.py       # Tests for Kirsch filter function
 │   ├── test_manual_hough_circle.py # Tests for manual Hough circle edge detector
 │   └── test_edge_detection.py      # Tests for Sobel, Canny, contours, Hough
-├── resources/                      # Input images (bone X-rays, test shapes)
+├── resources/                      # Test-shape images; the bone X-rays were removed (see below)
 ├── requirements.txt
 └── .gitignore
 ```
@@ -44,3 +44,10 @@ python bone_distance_measure.py
 ```bash
 python -m pytest test -v
 ```
+
+## Missing X-ray images
+
+The bone and hand X-rays these scripts were written against (`Bone.png`–`Bone5.png`,
+`hand.png`) were removed in December 2026: they were clinical radiographs downloaded
+from the web, with no recorded source or licence. To run the bone scripts, put your own
+images under those names in `resources/`. The test shapes are still included.

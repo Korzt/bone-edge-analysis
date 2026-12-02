@@ -8,6 +8,13 @@ None found.
 
 ### 11. X-ray images of unknown provenance are published in the repo
 
+- **Status**: Removed from the tree 2026-12-02 (branch `fix/remove-xray-images`). Checked:
+  all six are clinical radiographs; no names or IDs visible, but `Bone5.png` carries
+  burned-in acquisition text and `Bone4.png` a teaching-site arrow; metadata shows web
+  downloads edited in Photoshop/Illustrator; no source recorded anywhere. Nothing in the
+  app, tests or CI uses them. **Still in git history** until purged (open decision).
+  The shape images (`circle*`, `houghlines5.jpg`) are also unsourced but not medical.
+
 - **File**: `historic-code/resources/Bone.png`–`Bone5.png`, `hand.png` (and the other
   sample images in that folder)
 - **Description**: The repo is public and these images are tracked, so they are already
