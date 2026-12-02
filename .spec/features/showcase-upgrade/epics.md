@@ -1,21 +1,24 @@
 # Showcase upgrade: epics
 
-Source: `spec.md` in this folder. Status: In progress, 2026-12-02. E0 done. Work is on
-branch `showcase-upgrade`, **uncommitted**. Run locally (Python 3.12 `.venv`): golden
-images generated, 162 tests pass, coverage 93%, ruff clean. Local Docker and gitleaks
+Source: `spec.md` in this folder. Status: **Merged to `master` 2026-12-02** (PR from
+`showcase-upgrade`, CI green on `9d78d9e`). E0, E3, E4, E5 done; E1, E2, E6 have small
+follow-ups below. All open questions (Q1–Q6) decided. Local Docker and gitleaks were
 skipped by choice; the CI `smoke` job covers Docker.
+
+Found and fixed along the way: `active_contour` failed on every call with scikit-image
+0.22, and the UI sent 0 for fractional slider defaults (issues.md #12).
 
 ### Resume here (next session)
 
-1. ~~Commit, push, open the PR~~ Done: PR from `showcase-upgrade`, all CI jobs green on
-   `88fe860` (lint, tests, coverage, smoke). Needed `github-actions` made public.
-2. ~~Calibrate `tests/perf_budgets.toml` on CI~~ Done 2026-12-02.
-3. Two throwaway PRs (lint fail, coverage fail) for the README run links.
-4. Add `ruff` and `pytest-cov` (pinned) to the `dev` extras if the CI template doesn't
-   install them.
-5. gitleaks scan (skipped locally): container or CI.
-6. Human: Q4 (where the human overrode the AI); screenshot of the synthetic image
-   (Q6: no real X-rays). Q2, Q3, Q5, Q6 decided 2026-12-02.
+1. Confirm the first `master` CI run pushed the image (`ghcr.io/korzt/bone-edge-analysis`
+   `:master` and `:sha-…`); make the package public if it should be pullable.
+2. Add this repo to the consumers table in the `github-actions` README.
+3. Apply the GitHub description and topics (drafted under E6).
+4. gitleaks full-history scan (skipped locally): container or CI.
+5. Optional: add `ruff` and `pytest-cov` (pinned) to the `dev` extras for local setup;
+   CI doesn't need them (the template installs its own).
+6. Follow-ups in issues.md: #11 X-ray provenance (most important, repo is public), #10
+   active contour speed, a browser-level UI test (#12).
 
 Each epic lists what it delivers, what it depends on, the open questions that block it, its
 stories, and when it's done. Spec section numbers are given as `§n`. Acceptance criteria
