@@ -7,10 +7,9 @@ skipped by choice; the CI `smoke` job covers Docker.
 
 ### Resume here (next session)
 
-1. Review `tests/golden/*.png` (first baseline), then commit and push the branch; open
-   the PR. CI is the first Docker run (`smoke`).
-2. From the CI run: set `tests/perf_budgets.toml` at ~3× CI timings (active_contour is
-   ~8.9s locally).
+1. ~~Commit, push, open the PR~~ Done: PR from `showcase-upgrade`, all CI jobs green on
+   `88fe860` (lint, tests, coverage, smoke). Needed `github-actions` made public.
+2. ~~Calibrate `tests/perf_budgets.toml` on CI~~ Done 2026-12-02.
 3. Two throwaway PRs (lint fail, coverage fail) for the README run links.
 4. Add `ruff` and `pytest-cov` (pinned) to the `dev` extras if the CI template doesn't
    install them.
@@ -141,7 +140,8 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
   - [x] Update any docs that reference `docker-compose.yml` (`.spec/architecture/docker.md`)
   - [x] Mark issues.md #1 closed (pending the first green `smoke` run)
 - **Done when** (acceptance criteria):
-  - [ ] `docker compose up` on a clean clone starts the app; CI smoke job is green
+  - [x] `docker compose up` on a clean clone starts the app; CI smoke job is green
+        (PR run on `88fe860`, 2026-12-02)
 
 ---
 
@@ -168,7 +168,8 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
         with the rule that golden changes need a reviewed diff
   - [x] `tests/test_segmentation.py` for active contour
 - **Done when** (acceptance criteria):
-  - [ ] Golden-image test covers every registered algorithm; a missing golden file fails
+  - [x] Golden-image test covers every registered algorithm; a missing golden file fails
+        (green on Windows and on the CI Linux runner)
 
 ---
 
@@ -180,8 +181,8 @@ E1 and E4 can start now. E4 can run in parallel with E2/E3.
 - **Stories** (default proposal, pending Q3):
   - [x] `tests/test_performance.py` with marker `perf`
   - [x] Run each algorithm on a 1024×1024 synthetic image (best of 3)
-  - [ ] Measure CI times; set each budget at about 3× the measurement (current budgets are
-        provisional estimates)
+  - [x] Measure CI times; set each budget at about 3× the measurement, 1s floor
+        (calibrated 2026-12-02: active_contour 60s, hough_circles 18s)
   - [x] Keep budgets in `tests/perf_budgets.toml`; a missing budget fails
   - [x] Included in the default run (no marker filter), so the template runs it
 - **Done when** (acceptance criteria):

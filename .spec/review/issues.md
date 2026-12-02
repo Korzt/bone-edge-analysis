@@ -8,7 +8,7 @@ None found.
 
 ### 1. Docker not verified end-to-end
 
-- **Status**: Closed by showcase-upgrade E3 (pending the first green `smoke` run). The
+- **Status**: Closed by showcase-upgrade E3 (`smoke` green on the PR, 2026-12-02). The
   health check called `/health`, but the route is `/api/health`, so the container could never
   turn healthy; fixed in `Dockerfile` and `compose.yaml`. The CI `smoke` job now builds the
   image, waits for health and processes a fixture image.
@@ -84,7 +84,8 @@ None found.
 ### 10. Active contour is slow enough to approach the request timeout
 
 - **File**: `src/core/segmentation/active_contour.py`, `Dockerfile` (gunicorn `--timeout 30`)
-- **Description**: One run on a 1024×1024 image takes ~8.9s locally (2026-12-02). Larger
+- **Description**: One run on a 1024×1024 image takes ~8.9s locally and ~19.4s on the CI
+  runner (2026-12-02), already two-thirds of the 30s timeout. Larger
   X-rays (up to `MAX_IMAGE_DIMENSION` 4096) or a slower host could exceed gunicorn's 30s
   worker timeout, and the request fails. It also takes ~27s of the ~31s test run (3 timed
   runs in `tests/test_performance.py`).
