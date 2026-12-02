@@ -11,13 +11,13 @@ Found and fixed along the way: `active_contour` failed on every call with scikit
 ### Resume here (next session)
 
 1. ~~Confirm the GHCR image~~ Done: public, tags `:master` and `:sha-94525bc`.
-2. Merge the `github-actions` consumer-table PR (branch `docs/consumer-bone-edge-analysis`).
+2. ~~Merge the `github-actions` consumer-table PR~~ Done.
 3. Apply the GitHub description and topics (drafted under E6).
 4. gitleaks full-history scan (skipped locally): container or CI.
 5. Optional: add `ruff` and `pytest-cov` to the `dev` extras for local setup, matching
    the pins in `github-actions` `python.yml` (CI already pins its own).
 6. ~~#10 active contour speed~~ Fixed (PR #7, budget 12s). ~~#11 X-rays~~ Removed from
-   the tree (PR #6); still in git history, purge undecided. #12 browser-level UI test
+   the tree (PR #6); history purge declined. #12 browser-level UI test
    needs Playwright (not installed by choice).
 
 Each epic lists what it delivers, what it depends on, the open questions that block it, its

@@ -12,7 +12,7 @@ None found.
   all six are clinical radiographs; no names or IDs visible, but `Bone5.png` carries
   burned-in acquisition text and `Bone4.png` a teaching-site arrow; metadata shows web
   downloads edited in Photoshop/Illustrator; no source recorded anywhere. Nothing in the
-  app, tests or CI uses them. **Still in git history** until purged (open decision).
+  app, tests or CI uses them. Still in git history: purge declined 2026-12-02.
   The shape images (`circle*`, `houghlines5.jpg`) are also unsourced but not medical.
 
 - **File**: `historic-code/resources/Bone.png`–`Bone5.png`, `hand.png` (and the other
