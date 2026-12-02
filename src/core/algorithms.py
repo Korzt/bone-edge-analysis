@@ -3,19 +3,18 @@
 Import this module to populate the registry with all available algorithms.
 """
 
-from src.core.registry import register
-from src.core.types import AlgorithmParam
-
-from src.core.edge_detection.canny import canny_edges
-from src.core.edge_detection.sobel import sobel_edges
-from src.core.edge_detection.laplacian import laplacian_edges
-from src.core.edge_detection.kirsch import kirsch_edges
-from src.core.contours.threshold import threshold_contours
 from src.core.contours.canny import canny_contours
 from src.core.contours.otsu import otsu_contours
-from src.core.shapes.circles import detect_circles
-from src.core.segmentation.active_contour import active_contour_segmentation
+from src.core.contours.threshold import threshold_contours
+from src.core.edge_detection.canny import canny_edges
+from src.core.edge_detection.kirsch import kirsch_edges
+from src.core.edge_detection.laplacian import laplacian_edges
+from src.core.edge_detection.sobel import sobel_edges
 from src.core.measurement.distance import measure_distance
+from src.core.registry import register
+from src.core.segmentation.active_contour import active_contour_segmentation
+from src.core.shapes.circles import detect_circles
+from src.core.types import AlgorithmParam
 
 
 def register_all() -> None:
@@ -273,7 +272,9 @@ def register_all() -> None:
     )
 
 
-def _distance_wrapper(image, point1="100,100", point2="200,200", mode="point_to_point", **kwargs):
+def _distance_wrapper(
+    image, point1="100,100", point2="200,200", mode="point_to_point", **kwargs
+):
     """Wrapper to handle string coordinate parameters from the web interface."""
     p1 = tuple(int(x.strip()) for x in str(point1).split(","))
     p2 = tuple(int(x.strip()) for x in str(point2).split(","))

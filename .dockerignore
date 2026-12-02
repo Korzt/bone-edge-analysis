@@ -16,5 +16,7 @@ __pycache__
 dist
 build
 .env
+.venv
+tmp
 *.md
 !requirements.txt

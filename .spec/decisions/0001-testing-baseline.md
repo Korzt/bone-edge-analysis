@@ -1,5 +1,7 @@
 # Testing Baseline
 
+Status: Superseded by [0002-quality-gates](0002-quality-gates.md).
+
 Decision:
 
 Use pytest as the initial test framework.

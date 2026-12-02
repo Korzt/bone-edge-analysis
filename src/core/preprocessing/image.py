@@ -28,7 +28,9 @@ def decode_image(image_bytes: bytes) -> np.ndarray:
     image = cv2.imdecode(arr, cv2.IMREAD_COLOR)
 
     if image is None:
-        raise InvalidImageError("Could not decode image. Ensure it is a valid PNG or JPEG.")
+        raise InvalidImageError(
+            "Could not decode image. Ensure it is a valid PNG or JPEG."
+        )
 
     if image.shape[0] == 0 or image.shape[1] == 0:
         raise InvalidImageError("Decoded image has zero dimensions.")

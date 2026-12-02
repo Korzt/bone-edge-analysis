@@ -1,0 +1,23 @@
+# Per-algorithm time budgets in seconds, for one run at default parameters on a
+# 1024x1024 synthetic image (tests/test_performance.py).
+#
+# Rule: about 3x the time measured on the CI runner (ubuntu-latest). Recalibrate with
+#   pytest -m perf --durations=0
+# and change a budget only in a reviewed PR that states the new measurement.
+#
+# PROVISIONAL: these are generous first estimates, not CI measurements yet.
+# Local check 2026-12-02 (Windows, best of 3): active_contour ~8.9s, hough_circles ~1.1s,
+# everything else < 0.1s. active_contour raised from 20 to 30 (~3x local) so the first CI
+# run doesn't fail before it can be measured.
+
+[budgets]
+canny_edge = 1.0
+sobel_edge = 1.0
+laplacian_edge = 1.0
+kirsch_edge = 2.0
+threshold_contours = 1.0
+canny_contours = 1.0
+otsu_contours = 1.0
+hough_circles = 5.0
+active_contour = 30.0
+distance_measurement = 1.0

@@ -1,19 +1,19 @@
 """Tests for the service processing layer."""
 
-import numpy as np
 import cv2
+import numpy as np
 import pytest
 
-from src.core.registry import clear
 from src.core.algorithms import register_all
 from src.core.exceptions import (
     AlgorithmNotFoundError,
     InvalidImageError,
     InvalidParameterError,
 )
+from src.core.registry import clear
 from src.service.processing import (
-    process_image,
     get_available_algorithms,
+    process_image,
     validate_parameters,
 )
 
@@ -38,7 +38,9 @@ def png_image_bytes():
 
 class TestProcessImage:
     def test_process_canny(self, png_image_bytes):
-        result = process_image(png_image_bytes, "canny_edge", {"threshold1": 50, "threshold2": 150})
+        result = process_image(
+            png_image_bytes, "canny_edge", {"threshold1": 50, "threshold2": 150}
+        )
         assert "image_base64" in result
         assert "measurements" in result
         assert "metadata" in result

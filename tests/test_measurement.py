@@ -2,14 +2,13 @@
 
 import numpy as np
 import pytest
-import math
 
-from src.core.measurement.distance import (
-    point_to_point_distance,
-    point_to_line_distance,
-    measure_distance,
-)
 from src.core.exceptions import InvalidImageError, InvalidParameterError
+from src.core.measurement.distance import (
+    measure_distance,
+    point_to_line_distance,
+    point_to_point_distance,
+)
 
 
 class TestPointToPointDistance:
@@ -61,7 +60,9 @@ class TestMeasureDistance:
         assert result.output_image.shape[2] == 3
 
     def test_metadata_mode(self, grayscale_image):
-        result = measure_distance(grayscale_image, (10, 10), (20, 20), mode="point_to_point")
+        result = measure_distance(
+            grayscale_image, (10, 10), (20, 20), mode="point_to_point"
+        )
         assert result.metadata["mode"] == "point_to_point"
 
     def test_point_to_line_mode(self, grayscale_image):

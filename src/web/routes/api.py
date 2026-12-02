@@ -39,28 +39,34 @@ def process():
     # Validate extension
     extension = file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else ""
     if extension not in Config.ALLOWED_EXTENSIONS:
-        return jsonify({
-            "error": f"Unsupported format '.{extension}'. Use PNG or JPEG.",
-            "code": "INVALID_IMAGE",
-        }), 400
+        return jsonify(
+            {
+                "error": f"Unsupported format '.{extension}'. Use PNG or JPEG.",
+                "code": "INVALID_IMAGE",
+            }
+        ), 400
 
     # Validate algorithm parameter
     algorithm_id = request.form.get("algorithm", "").strip()
     if not algorithm_id:
-        return jsonify({
-            "error": "No algorithm specified.",
-            "code": "ALGORITHM_NOT_FOUND",
-        }), 400
+        return jsonify(
+            {
+                "error": "No algorithm specified.",
+                "code": "ALGORITHM_NOT_FOUND",
+            }
+        ), 400
 
     # Parse parameters
     params_str = request.form.get("parameters", "{}")
     try:
         parameters = json.loads(params_str)
     except json.JSONDecodeError:
-        return jsonify({
-            "error": "Invalid parameters JSON.",
-            "code": "INVALID_PARAMETERS",
-        }), 400
+        return jsonify(
+            {
+                "error": "Invalid parameters JSON.",
+                "code": "INVALID_PARAMETERS",
+            }
+        ), 400
 
     # Read image bytes
     image_bytes = file.read()
@@ -77,16 +83,17 @@ def process():
         return jsonify({"error": str(e), "code": "INVALID_PARAMETERS"}), 400
     except AlgorithmError as e:
         return jsonify({"error": str(e), "code": "ALGORITHM_FAILED"}), 422
-    except Exception as e:
-        logger.error(
+    except Exception:
+        logger.exception(
             "Unhandled error",
             extra={"request_id": getattr(request, "request_id", "unknown")},
-            exc_info=True,
         )
-        return jsonify({
-            "error": "Internal server error.",
-            "code": "INTERNAL_ERROR",
-        }), 500
+        return jsonify(
+            {
+                "error": "Internal server error.",
+                "code": "INTERNAL_ERROR",
+            }
+        ), 500
 
 
 @api_bp.route("/health", methods=["GET"])

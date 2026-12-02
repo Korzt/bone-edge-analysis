@@ -1,7 +1,7 @@
 """Algorithm registry enabling discovery and dispatch."""
 
 import re
-from typing import Callable
+from collections.abc import Callable
 
 from src.core.exceptions import AlgorithmNotFoundError
 from src.core.types import AlgorithmInfo, AlgorithmParam, AnalysisResult
@@ -86,7 +86,7 @@ def list_categories() -> list[str]:
     Returns:
         List of category strings. Empty list if no algorithms registered.
     """
-    return sorted(set(a.category for a in _registry.values()))
+    return sorted({a.category for a in _registry.values()})
 
 
 def clear() -> None:

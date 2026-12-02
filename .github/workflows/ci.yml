@@ -1,32 +1,50 @@
-name: Python CI
+name: CI
 
 on:
   push:
-    branches:
-      - master
+    branches: [master]
   pull_request:
-    branches:
-      - master
+
+permissions:
+  contents: read
 
 jobs:
-  test:
+  python:
+    uses: korzt/github-actions/.github/workflows/python.yml@v1
+    with:
+      coverage-threshold: 70
+      publish-image: true
+    permissions:
+      contents: read
+      packages: write
+
+  smoke:
+    needs: python
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      # --build: the template doesn't share its image, so test this commit's code,
+      # not the last :master image.
+      - name: Start the stack
+        run: docker compose up -d --build --wait
 
-      - name: Install dependencies
+      - name: Health check
+        run: curl --fail --silent --show-error http://localhost:5000/api/health
+
+      - name: Process a fixture image
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          curl --fail --silent --show-error \
+            -F "image=@tests/golden/input.png" \
+            -F "algorithm=canny_edge" \
+            -F "parameters={}" \
+            http://localhost:5000/api/process > response.json
+          jq -e '(.image_base64 | length > 0) and .metadata.algorithm == "canny_edge"' response.json
 
-      - name: Run tests
-        env:
-          PYTHONPATH: .
-        run: pytest tests/ -v
+      - name: Container logs
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down

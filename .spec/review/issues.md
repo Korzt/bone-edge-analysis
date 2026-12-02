@@ -8,12 +8,20 @@ None found.
 
 ### 1. Docker not verified end-to-end
 
+- **Status**: Closed by showcase-upgrade E3 (pending the first green `smoke` run). The
+  health check called `/health`, but the route is `/api/health`, so the container could never
+  turn healthy; fixed in `Dockerfile` and `compose.yaml`. The CI `smoke` job now builds the
+  image, waits for health and processes a fixture image.
+
 - **File**: `Dockerfile`, `docker-compose.yml`
 - **Description**: Docker build and runtime have not been tested (no Docker daemon available in review environment). The Dockerfile may have issues with the gunicorn entry point syntax or missing system libraries.
 - **Severity**: Major
 - **Suggested fix**: Run `docker compose build && docker compose up` and verify application starts and processes an image successfully.
 
 ### 2. CI workflow not updated for new project structure
+
+- **Status**: Closed by showcase-upgrade E2. CI calls the platform workflow, and
+  `pythonpath = ["."]` in `pyproject.toml` removes the need for `PYTHONPATH=.`.
 
 - **File**: `.github/workflows/ci.yml`
 - **Description**: The CI workflow runs `pytest -v` from root but doesn't set `PYTHONPATH=.`, meaning tests will fail in CI with `ModuleNotFoundError`.
@@ -30,6 +38,8 @@ None found.
 ## Minor
 
 ### 4. Active contour test not included
+
+- **Status**: Closed by showcase-upgrade E4 (`tests/test_segmentation.py`).
 
 - **File**: `tests/`
 - **Description**: No test file exists for `src/core/segmentation/active_contour.py`. The algorithm is tested indirectly via `test_service.py` (process_image can call it), but there are no unit tests for the function directly.
@@ -70,3 +80,14 @@ None found.
 - **Description**: No `:focus` styles for keyboard navigation. No `aria-label` attributes on interactive elements in the HTML template.
 - **Severity**: Minor (accessibility)
 - **Suggested fix**: Add `:focus-visible` outlines and ARIA labels to the template.
+
+### 10. Active contour is slow enough to approach the request timeout
+
+- **File**: `src/core/segmentation/active_contour.py`, `Dockerfile` (gunicorn `--timeout 30`)
+- **Description**: One run on a 1024×1024 image takes ~8.9s locally (2026-12-02). Larger
+  X-rays (up to `MAX_IMAGE_DIMENSION` 4096) or a slower host could exceed gunicorn's 30s
+  worker timeout, and the request fails. It also takes ~27s of the ~31s test run (3 timed
+  runs in `tests/test_performance.py`).
+- **Severity**: Minor
+- **Suggested fix**: Downscale before the snake runs (it doesn't need full resolution),
+  or cap `max_num_iter`; then time the perf test with a single run for slow algorithms.

@@ -35,6 +35,7 @@ def create_app(config: Config | None = None) -> Flask:
 
     # Register algorithms
     from src.core.algorithms import register_all
+
     register_all()
 
     # Register blueprints
@@ -76,9 +77,7 @@ def _configure_logging(config: Config) -> None:
     if config.LOG_FORMAT == "json":
         formatter = _JsonFormatter()
     else:
-        formatter = logging.Formatter(
-            "%(asctime)s %(levelname)s %(message)s"
-        )
+        formatter = logging.Formatter("%(asctime)s %(levelname)s %(message)s")
 
     handler.setFormatter(formatter)
     logger.addHandler(handler)
@@ -94,7 +93,14 @@ class _JsonFormatter(logging.Formatter):
             "message": record.getMessage(),
         }
         # Add extra fields
-        for key in ("method", "path", "status", "request_id", "algorithm", "duration_ms"):
+        for key in (
+            "method",
+            "path",
+            "status",
+            "request_id",
+            "algorithm",
+            "duration_ms",
+        ):
             if hasattr(record, key):
                 log_data[key] = getattr(record, key)
         return json.dumps(log_data)
